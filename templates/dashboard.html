@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenie - Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- Main Layout Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-wand-magic-sparkles magic-logo"></i>
+                <h2>Edu<span>Genie</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="qna">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Question Answering</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="explain">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Concept Explainer</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="quiz">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Quiz Generator</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="summary">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Text Summarizer</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="roadmap">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Learning Roadmaps</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Query History</span>
+                </a>
+                {% if user.is_admin == 1 %}
+                <a href="#" class="menu-item admin-link" data-tab="admin">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin Panel</span>
+                </a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-user-footer">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" title="{{ user.name }}">{{ user.name }}</span>
+                    <span class="user-role">{% if user.is_admin == 1 %}Administrator{% else %}Student / Learner{% endif %}</span>
+                </div>
+                <button class="btn-logout" id="logout-button" title="Sign Out">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar Toggle for Mobile -->
+        <button class="mobile-toggle" id="sidebar-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Question Answering Tab -->
+            <section class="tab-content active" id="tab-qna">
+                <div class="content-header">
+                    <h1>Question Answering</h1>
+                    <p>Ask any educational question and get clear answers, explanations, and fun facts.</p>
+                </div>
+                <div class="feature-layout chat-layout">
+                    <div class="glass-card chat-history-card">
+                        <div class="chat-header">
+                            <h3><i class="fa-solid fa-circle-info"></i> Q&A Session</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="clearActiveChat('qna-chat-box')">
+                                <i class="fa-solid fa-trash-can"></i> Clear Screen
+                            </button>
+                        </div>
+                        <div class="chat-messages-box" id="qna-chat-box">
+                            <div class="message system-message">
+                                <div class="message-icon"><i class="fa-solid fa-robot"></i></div>
+                                <div class="message-content">
+                                    <p>Hi, I am EduGenie! Ask me anything, like: <strong>"How does photosynthesis work?"</strong> or <strong>"Explain Einstein's theory of relativity."</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="chat-input-form" id="qna-form">
+                            <input type="text" id="qna-input" placeholder="Type your educational question here..." required autocomplete="off">
+                            <button type="submit" class="btn btn-primary btn-round">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Concept Explainer Tab -->
+            <section class="tab-content" id="tab-explain">
+                <div class="content-header">
+                    <h1>Concept Explainer</h1>
+                    <p>Demystify complex ideas in beginner-friendly language with analogies and examples.</p>
+                </div>
+                <div class="feature-layout chat-layout">
+                    <div class="glass-card chat-history-card">
+                        <div class="chat-header">
+                            <h3><i class="fa-solid fa-lightbulb"></i> Explainer Assistant</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="clearActiveChat('explain-chat-box')">
+                                <i class="fa-solid fa-trash-can"></i> Clear Screen
+                            </button>
+                        </div>
+                        <div class="chat-messages-box" id="explain-chat-box">
+                            <div class="message system-message">
+                                <div class="message-icon"><i class="fa-solid fa-robot"></i></div>
+                                <div class="message-content">
+                                    <p>What complex concept should we simplify today? Try: <strong>"Quantum Superposition"</strong> or <strong>"Blockchains"</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="chat-input-form" id="explain-form">
+                            <input type="text" id="explain-input" placeholder="Enter the topic or concept you want simplified..." required autocomplete="off">
+                            <button type="submit" class="btn btn-primary btn-round">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Generator Tab -->
+            <section class="tab-content" id="tab-quiz">
+                <div class="content-header">
+                    <h1>Quiz Generator</h1>
+                    <p>Test your knowledge! Input a topic to generate challenging multiple-choice questions.</p>
+                </div>
+                <div class="grid-2-col">
+                    <!-- Config Form -->
+                    <div class="glass-card">
+                        <h3 class="card-section-title"><i class="fa-solid fa-gears"></i> Configure Quiz</h3>
+                        <form id="quiz-config-form" class="standard-form">
+                            <div class="form-group">
+                                <label for="quiz-topic">Quiz Topic</label>
+                                <input type="text" id="quiz-topic" placeholder="e.g. Roman Empire, Mitochondria, Calculus" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quiz-difficulty">Difficulty Level</label>
+                                <select id="quiz-difficulty">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate" selected>Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quiz-count">Number of Questions (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="quiz-count" min="1" max="10" value="5" oninput="document.getElementById('quiz-count-val').innerText = this.value">
+                                    <span class="badge" id="quiz-count-val">5</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="quiz-submit-btn">
+                                <span>Generate Quiz</span>
+                                <i class="fa-solid fa-circle-play"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Quiz Play Zone -->
+                    <div class="glass-card active-quiz-card" id="quiz-display-card">
+                        <div class="empty-state" id="quiz-empty-state">
+                            <i class="fa-solid fa-puzzle-piece bounce-anim"></i>
+                            <h3>Ready to Test Yourself?</h3>
+                            <p>Configure a quiz on the left and hit generate to begin.</p>
+                        </div>
+                        <div class="quiz-player" id="quiz-player" style="display: none;">
+                            <div class="quiz-progress-bar">
+                                <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="quiz-header">
+                                <span class="badge" id="quiz-q-num">Question 1 of 5</span>
+                                <span class="badge badge-accent" id="quiz-score-badge">Score: 0/0</span>
+                            </div>
+                            <h3 class="quiz-question" id="quiz-question-text">Question text goes here?</h3>
+                            <div class="quiz-options-list">
+                                <button class="quiz-option-btn" data-option="A" onclick="selectQuizAnswer('A')">
+                                    <span class="opt-letter">A</span>
+                                    <span class="opt-text" id="quiz-opt-a">Option A</span>
+                                </button>
+                                <button class="quiz-option-btn" data-option="B" onclick="selectQuizAnswer('B')">
+                                    <span class="opt-letter">B</span>
+                                    <span class="opt-text" id="quiz-opt-b">Option B</span>
+                                </button>
+                                <button class="quiz-option-btn" data-option="C" onclick="selectQuizAnswer('C')">
+                                    <span class="opt-letter">C</span>
+                                    <span class="opt-text" id="quiz-opt-c">Option C</span>
+                                </button>
+                                <button class="quiz-option-btn" data-option="D" onclick="selectQuizAnswer('D')">
+                                    <span class="opt-letter">D</span>
+                                    <span class="opt-text" id="quiz-opt-d">Option D</span>
+                                </button>
+                            </div>
+                            <div class="quiz-feedback-box" id="quiz-feedback" style="display: none;">
+                                <h4 id="quiz-feedback-status">Correct!</h4>
+                                <p id="quiz-feedback-explanation">Explanation goes here.</p>
+                                <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="quiz-completed-state" id="quiz-completed" style="display: none;">
+                            <i class="fa-solid fa-trophy trophy-anim"></i>
+                            <h2>Quiz Completed!</h2>
+                            <h3 id="quiz-final-score">Your Score: 4/5</h3>
+                            <p id="quiz-evaluation">Excellent job! You have a solid understanding of the topic.</p>
+                            <button class="btn btn-primary" onclick="restartQuizSetup()">Try Another Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Summarizer Tab -->
+            <section class="tab-content" id="tab-summary">
+                <div class="content-header">
+                    <h1>Text Summarizer</h1>
+                    <p>Convert long paragraphs or chapters into high-yield summaries, keynotes, and definitions.</p>
+                </div>
+                <div class="grid-2-col">
+                    <!-- Text Area Input -->
+                    <div class="glass-card">
+                        <h3 class="card-section-title"><i class="fa-solid fa-align-left"></i> Source Material</h3>
+                        <form id="summary-form" class="standard-form">
+                            <div class="form-group">
+                                <label for="summary-input-text">Educational Text</label>
+                                <textarea id="summary-input-text" rows="12" placeholder="Paste your article, document text, or textbook section here (minimum 20 characters)..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="summary-submit-btn">
+                                <span>Summarize Content</span>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Output Panel -->
+                    <div class="glass-card display-panel" id="summary-display-card">
+                        <div class="empty-state" id="summary-empty-state">
+                            <i class="fa-solid fa-file-shield"></i>
+                            <h3>Awaiting Input</h3>
+                            <p>Enter text on the left and generate a summary.</p>
+                        </div>
+                        <div class="summary-output" id="summary-output" style="display: none;">
+                            <div class="summary-block">
+                                <h4><i class="fa-solid fa-quote-left"></i> Summary</h4>
+                                <p id="summary-text-result">Summary text.</p>
+                            </div>
+                            
+                            <div class="summary-block">
+                                <h4><i class="fa-solid fa-list-check"></i> Key Takeaways</h4>
+                                <ul class="bullet-list" id="summary-bullets-result">
+                                    <li>Bullet 1</li>
+                                </ul>
+                            </div>
+
+                            <div class="summary-block">
+                                <h4><i class="fa-solid fa-book-bookmark"></i> Study Notes</h4>
+                                <div class="study-notes-box" id="summary-notes-result">Notes.</div>
+                            </div>
+
+                            <div class="summary-block">
+                                <h4><i class="fa-solid fa-tags"></i> Keywords</h4>
+                                <div class="keyword-tags" id="summary-tags-result">
+                                    <span class="tag">Keyword</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Roadmaps Tab -->
+            <section class="tab-content" id="tab-roadmap">
+                <div class="content-header">
+                    <h1>Personalized Learning Roadmaps</h1>
+                    <p>Map your learning journey. Establish step-by-step pathways to achieve master levels.</p>
+                </div>
+                <div class="grid-2-col">
+                    <!-- Config Form -->
+                    <div class="glass-card">
+                        <h3 class="card-section-title"><i class="fa-solid fa-map"></i> Set Goals</h3>
+                        <form id="roadmap-form" class="standard-form">
+                            <div class="form-group">
+                                <label for="roadmap-topic">What do you want to learn?</label>
+                                <input type="text" id="roadmap-topic" placeholder="e.g. Data Structures, Modern Art History, Spanish" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="roadmap-level">Current Proficiency</label>
+                                <select id="roadmap-level">
+                                    <option value="Absolute Beginner">Absolute Beginner</option>
+                                    <option value="Beginner (Basic Knowledge)">Beginner (Basic Knowledge)</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="roadmap-goal">Ultimate Learning Goal</label>
+                                <input type="text" id="roadmap-goal" placeholder="e.g. Land a job, pass college exam, build a game" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="roadmap-submit-btn">
+                                <span>Design Roadmap</span>
+                                <i class="fa-solid fa-route"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Roadmap Display Panel -->
+                    <div class="glass-card display-panel" id="roadmap-display-card">
+                        <div class="empty-state" id="roadmap-empty-state">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <h3>Awaiting Destination</h3>
+                            <p>Fill out the configuration parameters to mapping your learning timeline.</p>
+                        </div>
+                        <div class="roadmap-output" id="roadmap-output" style="display: none;">
+                            <div class="roadmap-header-card">
+                                <h3>Estimated Duration: <span id="roadmap-time-badge">3 Months</span></h3>
+                            </div>
+                            
+                            <!-- Tabs inside Roadmap -->
+                            <div class="roadmap-stages-tabs">
+                                <button class="stage-tab active" data-stage="beginner">Beginner</button>
+                                <button class="stage-tab" data-stage="intermediate">Intermediate</button>
+                                <button class="stage-tab" data-stage="advanced">Advanced</button>
+                                <button class="stage-tab" data-stage="weekly">Weekly Plan</button>
+                                <button class="stage-tab" data-stage="resources">Resources</button>
+                            </div>
+
+                            <div class="stage-pane active" id="stage-beginner">
+                                <h4>Stage 1: Foundation</h4>
+                                <div class="stage-content-box" id="roadmap-stage-beg">Beginner details.</div>
+                            </div>
+                            <div class="stage-pane" id="stage-intermediate">
+                                <h4>Stage 2: Core Competencies</h4>
+                                <div class="stage-content-box" id="roadmap-stage-int">Intermediate details.</div>
+                            </div>
+                            <div class="stage-pane" id="stage-advanced">
+                                <h4>Stage 3: Mastery</h4>
+                                <div class="stage-content-box" id="roadmap-stage-adv">Advanced details.</div>
+                            </div>
+                            <div class="stage-pane" id="stage-weekly">
+                                <h4>Chronological Week-by-Week Plan</h4>
+                                <div class="stage-content-box" id="roadmap-stage-week">Weekly details.</div>
+                            </div>
+                            <div class="stage-pane" id="stage-resources">
+                                <h4>Recommended Learning Ecosystem</h4>
+                                <h5>Projects to Build</h5>
+                                <ul class="bullet-list" id="roadmap-projects"></ul>
+                                <h5>Recommended Reading</h5>
+                                <ul class="bullet-list" id="roadmap-books"></ul>
+                                <h5>Video Tutorial Channels</h5>
+                                <ul class="bullet-list" id="roadmap-yt"></ul>
+                                <h5>Practice Platforms</h5>
+                                <ul class="bullet-list" id="roadmap-practice"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Query History Tab -->
+            <section class="tab-content" id="tab-history">
+                <div class="content-header">
+                    <h1>Search Queries & Logs</h1>
+                    <p>Search, filter, review, or clean up all your past interactions with the AI assistant.</p>
+                </div>
+                <div class="glass-card history-filters-card">
+                    <div class="filters-row">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="history-search" placeholder="Search query content..." oninput="fetchHistory()">
+                        </div>
+                        <div class="select-wrapper">
+                            <i class="fa-solid fa-filter"></i>
+                            <select id="history-filter" onchange="fetchHistory()">
+                                <option value="">All Services</option>
+                                <option value="qna">Q&A Answers</option>
+                                <option value="explain">Concept Simplified</option>
+                                <option value="quiz">Quizzes Generated</option>
+                                <option value="summary">Text Summaries</option>
+                                <option value="roadmap">Personalized Roadmaps</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="history-list" id="history-list-box">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>No Records Found</h3>
+                        <p>Any searches or tasks you perform will display here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Panel Tab -->
+            <section class="tab-content" id="tab-admin">
+                <div class="content-header">
+                    <h1>Admin Management Portal</h1>
+                    <p>Access high-level analytics, monitor user activity, and maintain database hygiene.</p>
+                </div>
+                
+                <!-- Analytics Cards -->
+                <div class="analytics-grid">
+                    <div class="glass-card metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="metric-data">
+                            <h2 id="admin-total-users">0</h2>
+                            <span>Total Users</span>
+                        </div>
+                    </div>
+                    <div class="glass-card metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="metric-data">
+                            <h2 id="admin-total-queries">0</h2>
+                            <span>Total Queries</span>
+                        </div>
+                    </div>
+                    <div class="glass-card metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="metric-data">
+                            <h2 id="admin-top-service">N/A</h2>
+                            <span>Top Feature</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2-col admin-sections">
+                    <!-- User Accounts Table -->
+                    <div class="glass-card admin-table-card">
+                        <h3 class="card-section-title"><i class="fa-solid fa-user-gear"></i> Registered Accounts</h3>
+                        <div class="table-scroll-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Queries</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-table-body">
+                                    <!-- User rows injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Usage Breakdown -->
+                    <div class="glass-card">
+                        <h3 class="card-section-title"><i class="fa-solid fa-pie-chart"></i> Feature Breakdown</h3>
+                        <div class="chart-box" id="admin-charts-container">
+                            <ul class="breakdown-list" id="admin-breakdown-list">
+                                <!-- Breakdown values -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic Hook -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

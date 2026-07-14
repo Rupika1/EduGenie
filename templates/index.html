@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenie - AI Powered Educational Assistant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="landing-body">
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="landing-header">
+        <div class="header-logo">
+            <i class="fa-solid fa-wand-magic-sparkles magic-logo"></i>
+            <h1>Edu<span>Genie</span></h1>
+        </div>
+        <nav class="header-nav">
+            <a href="#features">Features</a>
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-tagline"><i class="fa-solid fa-graduation-cap"></i> Transforming Education with Artificial Intelligence</span>
+            <h1 class="hero-title">Unlock Your Academic Potential with <span>EduGenie</span></h1>
+            <p class="hero-description">
+                EduGenie is an intelligent, full-stack educational companion that leverages Google Gemini API to simplify concepts, run quizzes, summarize text, and construct custom roadmaps.
+            </p>
+            
+            <!-- Typewriter effect container -->
+            <div class="typewriter-container">
+                <span class="typewriter-prefix">Ask me:</span>
+                <span class="typewriter-text" id="typewriter"></span>
+            </div>
+
+            <div class="hero-cta-buttons">
+                <a href="/register" class="btn btn-primary btn-lg">
+                    <span>Get Started Free</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="/login" class="btn btn-secondary btn-lg">
+                    <span>Access Dashboard</span>
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2>Core Capabilities</h2>
+            <p>Explore the modular components designed to accelerate learning and understanding.</p>
+        </div>
+        <div class="features-grid">
+            
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-qna">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3>Question Answering</h3>
+                <p>Submit questions on math, science, or humanities. Receive direct answers, detailed contextual explanations, and interesting educational facts.</p>
+            </div>
+
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-explain">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h3>Concept Explainer</h3>
+                <p>Simplify complex ideas. Translates technical jargon into beginner-friendly terminology with clear analogies, formulas, and common pitfalls.</p>
+            </div>
+
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-quiz">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3>Quiz Generator</h3>
+                <p>Generate customizable multiple-choice tests. Select a topic, difficulty scale, and count to test comprehension with immediate grading and detailed reviews.</p>
+            </div>
+
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-summary">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <h3>Text Summarizer</h3>
+                <p>Condense textbook contents, web pages, or papers into high-yield summaries. Generates key takeaways, definitions, and concise revision notes.</p>
+            </div>
+
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-roadmap">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <h3>Learning Roadmaps</h3>
+                <p>Generate weekly learning pathways. Receives topics, current proficiency, and goals, constructing projects, timelines, and reading lists.</p>
+            </div>
+
+            <div class="glass-card feature-card">
+                <div class="feature-card-icon c-history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h3>Interaction Logging</h3>
+                <p>Store, filter, search, and recall every concept you explore. Keep a permanent directory of study materials you generate.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <p>&copy; 2026 EduGenie. Powered by FastAPI and Gemini AI. All rights reserved.</p>
+    </footer>
+
+    <!-- Typewriter Script -->
+    <script>
+        const words = [
+            '"How does quantum computing work?"',
+            '"Explain Photosynthesis in simple terms."',
+            '"Generate a quiz on Ancient Rome."',
+            '"Create a roadmap to master Python."',
+            '"Summarize the theory of plate tectonics."'
+        ];
+        
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterSpan = document.getElementById('typewriter');
+        
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                typewriterSpan.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterSpan.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typingSpeed = 100;
+            if (isDeleting) typingSpeed = 50;
+            
+            if (!isDeleting && charIndex === currentWord.length) {
+                typingSpeed = 2000; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typingSpeed = 500; // Pause before typing next word
+            }
+            
+            setTimeout(type, typingSpeed);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>

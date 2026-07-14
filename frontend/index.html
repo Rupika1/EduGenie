@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenie - AI-Powered Educational Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <h2>EduGenie</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="qa">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Intelligent Q&A</span>
+                </button>
+                <button class="nav-item" data-tab="quiz">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Quiz Generator</span>
+                </button>
+                <button class="nav-item" data-tab="summarizer">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>Summarizer</span>
+                </button>
+                <button class="nav-item" data-tab="roadmap">
+                    <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>Learning Paths</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="api-status">
+                    <span class="status-indicator online" id="status-indicator"></span>
+                    <span id="status-text">FastAPI Connected</span>
+                </div>
+                <div class="model-badge">
+                    <span id="model-badge-text">Local Mock Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="app-header">
+                <div class="welcome-text">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome back, Explorer! What would you like to learn today?</p>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-info">
+                        <span class="profile-name">EduGenie AI</span>
+                        <span class="profile-role">Study Assistant</span>
+                    </div>
+                    <div class="avatar">AI</div>
+                </div>
+            </header>
+
+            <!-- Tab Container -->
+            <div class="tab-container">
+                
+                <!-- TAB: DASHBOARD -->
+                <section class="tab-panel active" id="tab-dashboard">
+                    <div class="grid-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-val" id="stat-queries">0</span>
+                                <span class="stat-label">Questions Asked</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-val" id="stat-quizzes">0</span>
+                                <span class="stat-label">Quizzes Completed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-val" id="stat-summaries">0</span>
+                                <span class="stat-label">Texts Summarized</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon yellow">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-val" id="stat-paths">0</span>
+                                <span class="stat-label">Learning Paths Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intro Hero Banner -->
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <h2>Supercharge Your Learning with Generative AI</h2>
+                            <p>EduGenie leverages state-of-the-art AI to break down complex concepts, test your knowledge, summarize dense text, and map out your academic progress. Choose an option from the sidebar or click a quick shortcut below to begin.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary btn-shortcut" data-target="qa" data-input="Explain the Pythagoras Theorem">
+                                    Explain Pythagoras
+                                </button>
+                                <button class="btn btn-secondary btn-shortcut" data-target="roadmap" data-input="SQL Database Administration">
+                                    Generate SQL Roadmap
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-illustration">
+                            <svg viewBox="0 0 200 200" width="160" height="160">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#grad1)" opacity="0.15" />
+                                <rect x="60" y="50" width="80" height="100" rx="10" fill="url(#grad1)" opacity="0.8" />
+                                <line x1="80" y1="80" x2="120" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                                <line x1="80" y1="100" x2="120" y2="100" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                                <line x1="80" y1="120" x2="105" y2="120" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                                <path d="M120 20 L130 35 L145 30 L135 45 L150 55 L130 60 L120 75 L110 60 L90 55 L105 45 L95 30 L110 35 Z" fill="#f59e0b" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Quick Shortcuts Grid -->
+                    <h3 class="section-title">Quick Learning Activities</h3>
+                    <div class="grid-actions">
+                        <div class="action-card tab-trigger-card" data-tab="qa">
+                            <div class="action-header">
+                                <div class="action-badge bg-purple">Q&A</div>
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                            <h3>Ask EduGenie</h3>
+                            <p>Stuck on a tricky concept? Ask questions and get simplified breakdowns tailored to different age groups.</p>
+                        </div>
+                        <div class="action-card tab-trigger-card" data-tab="quiz">
+                            <div class="action-header">
+                                <div class="action-badge bg-green">QUIZ</div>
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                            <h3>Knowledge Check</h3>
+                            <p>Generate topic-specific multiple-choice quizzes to evaluate your understanding and learn from immediate explanations.</p>
+                        </div>
+                        <div class="action-card tab-trigger-card" data-tab="summarizer">
+                            <div class="action-header">
+                                <div class="action-badge bg-blue">SUMMARY</div>
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                            <h3>Text Summarizer</h3>
+                            <p>Paste articles, textbook chapters, or essays to instantly distill key ideas into structured bullet points or paragraphs.</p>
+                        </div>
+                        <div class="action-card tab-trigger-card" data-tab="roadmap">
+                            <div class="action-header">
+                                <div class="action-badge bg-yellow">PATH</div>
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </div>
+                            <h3>Study Roadmap</h3>
+                            <p>Get a personalized step-by-step curriculum map for any academic subject, complete with timelines, resources, and study advice.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: Q&A / CONCEPT EXPLAINER -->
+                <section class="tab-panel" id="tab-qa">
+                    <div class="qa-layout">
+                        <!-- Chat and Input area -->
+                        <div class="chat-container card">
+                            <div class="chat-header">
+                                <div class="complexity-selector">
+                                    <label for="complexity-select">Explanation Level:</label>
+                                    <select id="complexity-select" class="form-select">
+                                        <option value="default">Default Smart Explainer</option>
+                                        <option value="5-year-old">Explain Like I'm 5 (Analogy-driven)</option>
+                                        <option value="high-school">High School (Standard Terms)</option>
+                                        <option value="college">College Level (Academic & Detailed)</option>
+                                        <option value="professional">Professional (Advanced & Technical)</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-outline" id="clear-chat">Clear Conversations</button>
+                            </div>
+                            
+                            <!-- Chat Bubble Screen -->
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="chat-bubble assistant">
+                                    <div class="bubble-avatar">EG</div>
+                                    <div class="bubble-content">
+                                        <p>Hello! I am EduGenie, your interactive learning partner. Ask me any question, or paste in a concept you're struggling to understand. You can adjust how simple or technical my answers are using the <strong>Explanation Level</strong> dropdown above.</p>
+                                        <div class="suggestions-box">
+                                            <p class="suggestion-title">Suggested questions to try:</p>
+                                            <div class="suggestions-list">
+                                                <button class="btn-suggestion">Which is the largest ocean?</button>
+                                                <button class="btn-suggestion">Explain the Pythagoras Theorem</button>
+                                                <button class="btn-suggestion">What is photosynthesis and why is it important?</button>
+                                                <button class="btn-suggestion">What is the difference between SQL and NoSQL?</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Input bar -->
+                            <form class="chat-input-area" id="chat-form">
+                                <input type="text" id="chat-input" class="form-control" placeholder="Ask anything... (e.g. 'What is the theory of relativity?')" required autocomplete="off">
+                                <button type="submit" class="btn btn-primary">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                    <span>Send</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: QUIZ GENERATOR -->
+                <section class="tab-panel" id="tab-quiz">
+                    <div class="card quiz-generator-config">
+                        <h2>Generate a Practice Quiz</h2>
+                        <p>Generate a dynamic educational quiz to test your comprehension on any topic. Answers include direct explanations and immediate scores.</p>
+                        
+                        <form id="quiz-config-form" class="quiz-form-inline">
+                            <div class="form-group flex-grow">
+                                <label for="quiz-topic">Enter Quiz Topic:</label>
+                                <input type="text" id="quiz-topic" class="form-control" placeholder="e.g., Pythagoras Theorem, Oceans and Rivers, SQL basics, World War II" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="quiz-qcount">Questions:</label>
+                                <select id="quiz-qcount" class="form-select">
+                                    <option value="3">3 Questions</option>
+                                    <option value="5" selected>5 Questions</option>
+                                    <option value="8">8 Questions</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">Generate Quiz</button>
+                        </form>
+                    </div>
+
+                    <!-- Active Quiz Display Panel -->
+                    <div class="card quiz-display-panel hidden" id="quiz-display-panel">
+                        <div class="quiz-subheader">
+                            <h3 id="quiz-active-title">Topic: Pythagoras Theorem</h3>
+                            <span class="quiz-counter" id="quiz-progress-badge">Question 1 of 5</span>
+                        </div>
+                        
+                        <!-- Question Card -->
+                        <div class="active-question-card" id="active-question-card">
+                            <!-- Dynamic Content Rendered by JS -->
+                        </div>
+
+                        <!-- Quiz Footer / Scoring -->
+                        <div class="quiz-footer">
+                            <button class="btn btn-secondary hidden" id="prev-q-btn">Previous</button>
+                            <button class="btn btn-primary" id="next-q-btn" disabled>Next Question</button>
+                            <button class="btn btn-success hidden" id="finish-quiz-btn">Submit Quiz</button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Score Screen -->
+                    <div class="card quiz-score-panel hidden" id="quiz-score-panel">
+                        <div class="score-radial-container">
+                            <div class="score-circle">
+                                <span class="score-percent" id="score-percent">80%</span>
+                                <span class="score-text" id="score-fraction">4 / 5 Correct</span>
+                            </div>
+                        </div>
+                        <h2 id="score-headline">Great Job!</h2>
+                        <p id="score-feedback">You've demonstrated a strong understanding of this topic. Review individual questions and explanations below to learn more.</p>
+                        
+                        <div class="score-actions">
+                            <button class="btn btn-primary" id="retry-quiz-btn">Retake Quiz</button>
+                            <button class="btn btn-secondary" id="new-quiz-btn">Try New Topic</button>
+                        </div>
+
+                        <div class="quiz-review-list" id="quiz-review-list">
+                            <!-- Review cards rendered by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: TEXT SUMMARIZER -->
+                <section class="tab-panel" id="tab-summarizer">
+                    <div class="summarizer-grid">
+                        <!-- Input Pane -->
+                        <div class="card summary-input-pane">
+                            <h2>Source Material</h2>
+                            <p>Paste the text you want to condense below. Supports textbook pages, lecture transcripts, and articles.</p>
+                            
+                            <form id="summary-form">
+                                <div class="form-group">
+                                    <textarea id="summary-text-input" class="form-control text-area-large" placeholder="Paste your educational text here (at least 20 words recommended)..." required></textarea>
+                                </div>
+                                <div class="summary-options-row">
+                                    <div class="form-group flex-grow">
+                                        <label for="summary-length">Summary Type:</label>
+                                        <select id="summary-length" class="form-select">
+                                            <option value="short">Key Takeaways (Short Paragraph)</option>
+                                            <option value="bullet-points">Bullet Points (Structured Outline)</option>
+                                            <option value="detailed">In-Depth Summary (Detailed Analysis)</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-large align-self-end">Summarize Text</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Output Pane -->
+                        <div class="card summary-output-pane">
+                            <div class="pane-header">
+                                <h2>AI Summary Output</h2>
+                                <div class="pane-actions">
+                                    <button class="btn btn-outline btn-small" id="copy-summary-btn">Copy</button>
+                                    <button class="btn btn-outline btn-small" id="clear-summary-btn">Clear</button>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-result-container empty" id="summary-result-container">
+                                <div class="placeholder-summary">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--text-muted)" stroke-width="1.5" fill="none">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10 9 9 9 8 9"></polyline>
+                                    </svg>
+                                    <p>Your AI-generated summary will appear here once you hit "Summarize Text".</p>
+                                </div>
+                                <div class="summary-text-content hidden" id="summary-text-content">
+                                    <!-- Rendered Markdown goes here -->
+                                </div>
+                            </div>
+
+                            <div class="summary-stats-footer hidden" id="summary-stats-footer">
+                                <span>Original Words: <strong id="sum-stat-original">0</strong></span>
+                                <span>Summary Words: <strong id="sum-stat-summary">0</strong></span>
+                                <span>Reduction: <strong id="sum-stat-reduction">0%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: LEARNING PATHS -->
+                <section class="tab-panel" id="tab-roadmap">
+                    <div class="card roadmap-config-pane">
+                        <h2>Personalized Learning Path Recommendations</h2>
+                        <p>Generate a structured learning roadmap for any subject. Renders modules ranging from Beginner to Advanced topics with study recommendations, time frames, and quiz milestones.</p>
+                        
+                        <form id="roadmap-form" class="quiz-form-inline">
+                            <div class="form-group flex-grow">
+                                <label for="roadmap-subject">Enter Topic/Subject:</label>
+                                <input type="text" id="roadmap-subject" class="form-control" placeholder="e.g., Structured Query Language (SQL), Quantum Computing, Machine Learning, Organic Chemistry" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">Generate Roadmap</button>
+                        </form>
+                    </div>
+
+                    <!-- Roadmap Output Tree -->
+                    <div class="roadmap-result-panel hidden" id="roadmap-result-panel">
+                        <div class="roadmap-result-header">
+                            <h2 id="roadmap-title">Topic: Structured Query Language (SQL)</h2>
+                            <p>Follow this step-by-step learning guide customized by EduGenie AI.</p>
+                        </div>
+                        
+                        <!-- Visual Node Tree -->
+                        <div class="roadmap-tree" id="roadmap-tree">
+                            <!-- JS will inject difficulty groups here -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Page Loading Backdrop Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner-container">
+            <div class="loading-spinner"></div>
+            <p id="loading-text">EduGenie is thinking...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
